@@ -82,9 +82,23 @@ h1{font-weight:500;font-size:clamp(38px,6vw,62px);line-height:1.02;letter-spacin
 .cell p{font-size:14.5px;line-height:1.55;color:var(--muted);margin:0}
 
 /* works */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 .card{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);padding:24px;transition:border-color .15s}
 .card:hover{border-color:var(--accent)}
+.shot{margin:4px 0 2px;border:1px solid var(--line);background:var(--paper)}
+.shot a{display:block;border:0}
+.shot img{width:100%;height:auto;display:block}
+.shot figcaption{font:400 10.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-top:1px solid var(--line)}
+.card--wide{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.card--wide .meta{border-top:0;padding-top:0;margin-top:0}
+.wide-side{display:flex;flex-direction:column;gap:10px;align-items:flex-end;text-align:right;
+  border-left:1px solid var(--line);padding-left:24px}
+@media (max-width:760px){
+  .cards{grid-template-columns:1fr}
+  .card--wide{grid-template-columns:1fr;gap:14px}
+  .wide-side{align-items:flex-start;text-align:left;border-left:0;padding-left:0;
+    border-top:1px solid var(--line);padding-top:14px}
+}
 .tag{font:500 10px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
 .card h3{font:500 19px/1.3 var(--sans);letter-spacing:-.01em;margin:2px 0 0}
 .card p{font-size:14.5px;line-height:1.55;color:var(--muted);margin:0}
@@ -234,6 +248,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px}
           <span class="tag">Production · NDA</span>
           <h3>CRM «BAZA»</h3>
           <p>SaaS для музыкальной студии: запись через Telegram, учёт финансов, права доступа. Название клиента под NDA.</p>
+          <figure class="shot">
+            <a href="https://github.com/user-attachments/assets/91543724-5644-42a9-9a01-35794263a129" target="_blank" rel="noopener" title="Открыть скриншот в полном размере"><img src="shots/crm-calendar.jpg" width="1200" height="582" loading="lazy" decoding="async" alt="Календарь CRM «BAZA»: занятия и брони по дням недели, имена учеников скрыты"></a>
+            <figcaption>Демо-данные · имена скрыты</figcaption>
+          </figure>
           <div class="meta">60+ релизов · 350+ тестов</div>
           <a class="more" href="https://github.com/NWing1202/CRM-Baza-NDA-">Разбор под NDA</a>
         </article>
@@ -241,15 +259,23 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px}
           <span class="tag">Личный проект</span>
           <h3>J.A.R.V.I.S.</h3>
           <p>Память на эмбеддингах, навыки и плагины, оценка ответов отдельной моделью, резервный провайдер.</p>
+          <figure class="shot">
+            <a href="https://raw.githubusercontent.com/NWing1202/JARVIS-Case-Study/HEAD/assets/web-chat.png" target="_blank" rel="noopener" title="Открыть скриншот в полном размере"><img src="shots/jarvis-chat.jpg" width="1200" height="583" loading="lazy" decoding="async" alt="Веб-интерфейс J.A.R.V.I.S.: ответ ассистента, блок «Размышление и действия», панель контекста"></a>
+            <figcaption>Демо-сессия · панель контекста справа</figcaption>
+          </figure>
           <div class="meta">RAG 27/30 · 2 103 теста</div>
           <a class="more" href="https://github.com/NWing1202/JARVIS-Case-Study">Описание и демо</a>
         </article>
-        <article class="card">
-          <span class="tag">Услуги</span>
-          <h3>Карточки на Kwork</h3>
-          <p>Бот-приёмная и ассистент по документам — с фиксированной ценой, сроком и составом работ.</p>
-          <div class="meta">2 500 ₽ · 5 000 ₽</div>
-          <a class="more" href="https://kwork.ru/user/black-tech">Профиль</a>
+        <article class="card card--wide">
+          <div>
+            <span class="tag">Услуги</span>
+            <h3>Карточки на Kwork</h3>
+            <p>Бот-приёмная и ассистент по документам — с фиксированной ценой, сроком и составом работ.</p>
+          </div>
+          <div class="wide-side">
+            <div class="meta">2 500 ₽ · 5 000 ₽</div>
+            <a class="more" href="https://kwork.ru/user/black-tech">Профиль</a>
+          </div>
         </article>
       </div>
     </div>

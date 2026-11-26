@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Антон Черных — AI Automation Engineer</title>
+<meta name="description" content="Telegram-боты и ИИ-ассистенты для бизнеса: заявки, ответы по документам, интеграции с CRM. Production SaaS CRM — 60+ релизов, 350+ тестов.">
+<meta property="og:title" content="Антон Черных — AI Automation Engineer">
+<meta property="og:description" content="Telegram-боты и ИИ-ассистенты: заявки, ответы по документам, интеграции с CRM.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314171B'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' fill='%23F4F3EF' text-anchor='middle'%3EBT%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#F4F3EF">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F3EF;
+  --card:#FFFFFF;
+  --ink:#14171B;
+  --muted:#5C636E;
+  --line:#DDD8CD;
+  --accent:#A8411C;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --max:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(168,65,28,.25);transition:border-color .15s}
+a:hover{border-bottom-color:var(--accent)}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* top bar */
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;
+  background:rgba(244,243,239,.94);backdrop-filter:saturate(120%) blur(6px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border:0}
+.brand b{color:var(--accent)}
+.nav{display:flex;gap:28px}
+.nav a{font:400 13px var(--sans);color:var(--muted);border:0;letter-spacing:.01em}
+.nav a:hover{color:var(--ink)}
+.top-cta{display:none;font:500 11px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ink);
+  border:1px solid var(--line);padding:8px 12px}
+.top-cta:hover{border-color:var(--accent);color:var(--accent)}
+
+/* hero */
+.hero{padding:84px 0 88px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,.72fr);gap:64px;align-items:end}
+.kicker{font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+h1{font-weight:500;font-size:clamp(38px,6vw,62px);line-height:1.02;letter-spacing:-.03em;margin:0 0 24px}
+.lead{font-size:clamp(17px,2vw,20px);line-height:1.62;color:#2E343C;max-width:34em;margin:0 0 32px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;background:var(--ink);color:#fff;
+  border:1px solid var(--ink);font:500 11px var(--mono);letter-spacing:.13em;text-transform:uppercase;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn--ghost:hover{background:transparent;color:var(--accent);border-color:var(--accent)}
+.portrait{margin:0;background:var(--card);border:1px solid var(--line);padding:9px}
+.portrait img{width:100%;height:auto;filter:grayscale(.12) contrast(1.03)}
+.portrait figcaption{font:400 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 2px 0}
+
+/* sections */
+.sec{padding:64px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}
+.sec-num{font:500 11px var(--mono);letter-spacing:.18em;color:var(--accent)}
+.sec-head h2{font:500 clamp(21px,2.6vw,26px)/1.25 var(--sans);letter-spacing:-.015em;margin:0}
+.sub{font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+
+/* what i do */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (max-width:620px){.grid-2{grid-template-columns:1fr}}
+.cell{background:var(--paper);padding:26px 24px}
+.cell .n{font:500 10.5px var(--mono);letter-spacing:.16em;color:var(--muted)}
+.cell h3{font:500 17px/1.35 var(--sans);margin:14px 0 8px}
+.cell p{font-size:14.5px;line-height:1.55;color:var(--muted);margin:0}
+
+/* works */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);padding:24px;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.tag{font:500 10px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.card h3{font:500 19px/1.3 var(--sans);letter-spacing:-.01em;margin:2px 0 0}
+.card p{font-size:14.5px;line-height:1.55;color:var(--muted);margin:0}
+.card .meta{font:400 11.5px var(--mono);color:var(--ink);margin-top:auto;padding-top:14px;border-top:1px solid var(--line);letter-spacing:.02em}
+.card .more{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;border:0}
+
+/* flow */
+.flow{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;align-items:stretch;margin:0 0 40px}
+.node{border:1px solid var(--line);background:var(--card);padding:18px 18px 16px}
+.node--key{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+.node .n{font:500 10px var(--mono);letter-spacing:.16em;color:var(--muted);display:block;margin-bottom:10px}
+.node b{display:block;font:500 15.5px/1.35 var(--sans);margin-bottom:4px}
+.node span{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+.link-line{position:relative}
+.link-line::before{content:"";position:absolute;left:0;right:9px;top:50%;height:1px;background:var(--line)}
+.link-line::after{content:"";position:absolute;right:0;top:50%;width:7px;height:7px;border-top:1px solid var(--muted);border-right:1px solid var(--muted);transform:translateY(-50%) rotate(45deg)}
+
+/* steps */
+.steps{margin:0;padding:0;list-style:none}
+.step{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step .n{font:500 11px var(--mono);letter-spacing:.14em;color:var(--accent);padding-top:5px}
+.step h3{font:500 17px/1.4 var(--sans);margin:0 0 4px}
+.step p{font-size:15px;color:var(--muted);margin:0;max-width:56ch}
+.note{margin-top:26px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:20px 24px;font-size:16px;line-height:1.55}
+.note b{font-weight:500}
+
+/* prices */
+.price-row{display:grid;grid-template-columns:1fr auto;gap:4px 28px;padding:20px 0;border-top:1px solid var(--line);align-items:baseline}
+.price-row:last-of-type{border-bottom:1px solid var(--line)}
+.price-row .t{font:500 17px/1.35 var(--sans)}
+.price-row .d{font-size:14px;color:var(--muted);grid-column:1}
+.price-row .v{font:500 15px var(--mono);grid-column:2;grid-row:1/3;white-space:nowrap}
+.price-row .v small{display:block;font:400 11px var(--mono);color:var(--muted);text-align:right;letter-spacing:.04em;margin-top:4px}
+.fine{font-size:14px;color:var(--muted);margin:18px 0 0;max-width:60ch}
+
+/* stack + contacts */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.mono-line{font:400 12.5px/1.9 var(--mono);color:var(--muted);letter-spacing:.01em;word-break:break-word}
+.links{list-style:none;margin:0;padding:0}
+.links li{display:grid;grid-template-columns:108px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline}
+.links li:last-child{border-bottom:1px solid var(--line)}
+.links .k{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.links .v{font-size:15.5px}
+.bounds{list-style:none;margin:0;padding:0;font-size:15px;color:var(--muted)}
+.bounds li{padding:12px 0;border-top:1px solid var(--line)}
+.bounds li:last-child{border-bottom:1px solid var(--line)}
+
+footer{border-top:1px solid var(--line);padding:28px 0 44px}
+.foot{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:baseline;
+  font:400 11.5px var(--mono);letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+.foot a{border:0;color:var(--muted)}
+.foot a:hover{color:var(--accent)}
+
+@media (max-width:860px){
+  .hero{padding:56px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .portrait{max-width:340px}
+  .two-col{grid-template-columns:1fr;gap:36px}
+  .flow{grid-template-columns:1fr;gap:0}
+  .link-line{height:34px}
+  .link-line::before{left:50%;right:auto;top:4px;bottom:10px;width:1px;height:auto}
+  .link-line::after{left:50%;right:auto;top:auto;bottom:0;transform:translateX(-50%) rotate(135deg)}
+  .step{grid-template-columns:40px 1fr;gap:14px}
+}
+@media (max-width:700px){
+  .nav{display:none}
+  .top-cta{display:inline-flex}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .sec{padding:48px 0}
+  .links li{grid-template-columns:92px 1fr}
+  .price-row .v{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Black<b>—</b>Tech</a>
+    <a class="top-cta" href="https://t.me/wrappedinvines">Telegram</a>
+    <nav class="nav">
+      <a href="#doing">Что делаю</a>
+      <a href="#works">Работы</a>
+      <a href="#how">Как работаю</a>
+      <a href="#price">Цены</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">AI Automation · Telegram · CRM</div>
+        <h1>Антон Черных</h1>
+        <p class="lead">Собираю ботов и ИИ-ассистентов: отвечают клиентам, разбирают документы, пишут заявки в CRM. Работаю сам — от архитектуры до запуска и поддержки.</p>
+        <div class="actions">
+          <a class="btn" href="https://t.me/wrappedinvines">Написать в Telegram</a>
+          <a class="btn btn--ghost" href="https://github.com/NWing1202">GitHub</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="photo.jpg" alt="Антон Черных" width="626" height="602">
+        <figcaption>Самозанятый · работаю по договору</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="doing">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">01</span><h2>Что делаю</h2></div>
+      <div class="grid-2">
+        <div class="cell">
+          <div class="n">01 / БОТЫ</div>
+          <h3>Telegram-боты</h3>
+          <p>Принимают заявки, отвечают на частые вопросы, показывают админку и делают рассылки.</p>
+        </div>
+        <div class="cell">
+          <div class="n">02 / ДОКУМЕНТЫ</div>
+          <h3>Ассистенты по документам</h3>
+          <p>Отвечают по вашим файлам и дают ссылку на источник, чтобы ответ можно было проверить.</p>
+        </div>
+        <div class="cell">
+          <div class="n">03 / АГЕНТЫ</div>
+          <h3>LLM-агенты</h3>
+          <p>Сценарии с памятью между сообщениями и проверкой ответа перед отправкой клиенту.</p>
+        </div>
+        <div class="cell">
+          <div class="n">04 / ИНТЕГРАЦИИ</div>
+          <h3>Связки с системами</h3>
+          <p>API, Google Таблицы, CRM и вебхуки: данные попадают туда, где вы их ждёте.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="works">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">02</span><h2>Работы</h2></div>
+      <div class="cards">
+        <article class="card">
+          <span class="tag">Production · NDA</span>
+          <h3>CRM «BAZA»</h3>
+          <p>SaaS для музыкальной студии: запись через Telegram, учёт финансов, права доступа. Название клиента под NDA.</p>
+          <div class="meta">60+ релизов · 350+ тестов</div>
+          <a class="more" href="https://github.com/NWing1202/CRM-Baza-NDA-">Разбор под NDA</a>
+        </article>
+        <article class="card">
+          <span class="tag">Личный проект</span>
+          <h3>J.A.R.V.I.S.</h3>
+          <p>Память на эмбеддингах, навыки и плагины, оценка ответов отдельной моделью, резервный провайдер.</p>
+          <div class="meta">RAG 27/30 · 2 103 теста</div>
+          <a class="more" href="https://github.com/NWing1202/JARVIS-Case-Study">Описание и демо</a>
+        </article>
+        <article class="card">
+          <span class="tag">Услуги</span>
+          <h3>Карточки на Kwork</h3>
+          <p>Бот-приёмная и ассистент по документам — с фиксированной ценой, сроком и составом работ.</p>
+          <div class="meta">2 500 ₽ · 5 000 ₽</div>
+          <a class="more" href="https://kwork.ru/user/black-tech">Профиль</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Как работаю</h2></div>
+
+      <div class="sub">Путь обращения</div>
+      <div class="flow">
+        <div class="node">
+          <span class="n">01</span>
+          <b>Клиент пишет</b>
+          <span>Telegram, сайт или форма</span>
+        </div>
+        <div class="link-line" aria-hidden="true"></div>
+        <div class="node node--key">
+          <span class="n">02</span>
+          <b>Бот отвечает</b>
+          <span>Сценарий, база знаний, проверка ответа</span>
+        </div>
+        <div class="link-line" aria-hidden="true"></div>
+        <div class="node">
+          <span class="n">03</span>
+          <b>Заявка в CRM</b>
+          <span>Таблица, админка или ваша система</span>
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="n">01</span>
+          <div>
+            <h3>Разбор — 30 минут</h3>
+            <p>Смотрим, где теряется время или заявка, и что автоматизировать первым. Если бот не нужен — скажу прямо.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="n">02</span>
+          <div>
+            <h3>Прототип — один день</h3>
+            <p>Собираю ответы на 10 ваших вопросов и показываю, как бот ведёт себя на реальных сообщениях.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="n">03</span>
+          <div>
+            <h3>Запуск</h3>
+            <p>Передаю код, инструкцию и доступы. Дальше бот работает на вашей стороне или помогает с запуском.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="note">
+        <b>Первый шаг бесплатный:</b> ответы на 10 ваших вопросов за день. Не понравится — расходимся, денег не беру.
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="price">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">04</span><h2>Цены и сроки</h2></div>
+
+      <div class="price-row">
+        <div class="t">Бот-приёмная</div>
+        <div class="d">Заявки, ответы на частые вопросы, админка, уведомления.</div>
+        <div class="v">2 500 ₽<small>3 дня</small></div>
+      </div>
+      <div class="price-row">
+        <div class="t">Ассистент по документам</div>
+        <div class="d">Ответ по вашим файлам со ссылкой на источник, база до 300 документов.</div>
+        <div class="v">5 000 ₽<small>5 дней</small></div>
+      </div>
+      <div class="price-row">
+        <div class="t">Опции</div>
+        <div class="d">Оплата +3 000 ₽ · CRM +2 500 ₽ · админка +1 500 ₽ · виджет на сайт +3 000 ₽.</div>
+        <div class="v">по прайсу<small>к любой базе</small></div>
+      </div>
+
+      <p class="fine">Код и инструкция остаются у вас. Хостинг и сервер в стоимость не входят. Точную смету называю после разбора задачи.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="stack">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">05</span><h2>Стек</h2></div>
+      <div class="two-col">
+        <div>
+          <p style="margin:0 0 14px;font-size:16px">Работаю на Python и API OpenAI/Claude. Бот живёт в Telegram, ассистент отвечает по вашим документам, данные уходят в Google Таблицы и CRM.</p>
+          <p style="margin:0;font-size:16px">Интерфейсы собираю на React, автоматизации — на n8n и Google Apps Script.</p>
+        </div>
+        <div class="mono-line">
+          Python · FastAPI · TypeScript/Node.js · React · PostgreSQL/MongoDB · Google Apps Script · n8n · Claude Code · OpenCode
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contacts">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">06</span><h2>Контакты и границы</h2></div>
+      <div class="two-col">
+        <ul class="links">
+          <li><span class="k">Telegram</span><span class="v"><a href="https://t.me/wrappedinvines">@wrappedinvines</a> — отвечаю быстрее всего</span></li>
+          <li><span class="k">GitHub</span><span class="v"><a href="https://github.com/NWing1202">NWing1202</a> — код и разборы</span></li>
+          <li><span class="k">Kwork</span><span class="v"><a href="https://kwork.ru/user/black-tech">black-tech</a> — быстрые задачи с фиксированной ценой</span></li>
+          <li><span class="k">Резюме</span><span class="v"><a href="https://yoshkar-ola.hh.ru/resume/b7d7f7ceff114bf8230039ed1f3369624c4571">HH</a> — если ищете в команду</span></li>
+        </ul>
+        <ul class="bounds">
+          <li>Не беру обход капчи, фермы аккаунтов и накрутку.</li>
+          <li>Не обещаю «x10 заявок»: отвечаю за то, что бот делает.</li>
+          <li>Цену и срок называю до старта, без «уточним по ходу».</li>
+          <li>Хостинг и сторонние подписки оплачиваются отдельно.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Black-Tech</span>
+    <span>Самозанятый · договор · чек</span>
+    <span><a href="https://t.me/wrappedinvines">Telegram</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Антон Черных — AI Automation Engineer</title>
-<meta name="description" content="Telegram-боты и ИИ-ассистенты для бизнеса: заявки, ответы по документам, интеграции с CRM. Production SaaS CRM — 60+ релизов, 350+ тестов.">
-<meta property="og:title" content="Антон Черных — AI Automation Engineer">
-<meta property="og:description" content="Telegram-боты и ИИ-ассистенты: заявки, ответы по документам, интеграции с CRM.">
+<title>Антон Черных — AI-инженер · Black—Tech</title>
+<meta name="description" content="AI-инженер: LLM-агенты, автоматизация, безопасность агентов. Production SaaS CRM — 60+ релизов, 350+ тестов. Агентная платформа — 2 103 теста, RAG 27/30. Магистратура по информационной безопасности.">
+<meta property="og:title" content="Антон Черных — AI-инженер · Black—Tech">
+<meta property="og:description" content="LLM-агенты, автоматизация, безопасность агентов. Production SaaS CRM, агентная платформа, магистратура по ИБ.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314171B'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' fill='%23F4F3EF' text-anchor='middle'%3EBT%3C/text%3E%3C/svg%3E">
@@ -40,15 +40,19 @@ img{max-width:100%;display:block}
 /* top bar */
 .top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;
   background:rgba(244,243,239,.94);backdrop-filter:saturate(120%) blur(6px)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-.brand{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border:0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:62px}
+.brand{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border:0;white-space:nowrap}
 .brand b{color:var(--accent)}
-.nav{display:flex;gap:28px}
+.nav{display:flex;gap:24px;margin-left:auto}
 .nav a{font:400 13px var(--sans);color:var(--muted);border:0;letter-spacing:.01em}
 .nav a:hover{color:var(--ink)}
-.top-cta{display:none;font:500 11px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ink);
-  border:1px solid var(--line);padding:8px 12px}
-.top-cta:hover{border-color:var(--accent);color:var(--accent)}
+.top-cta{display:inline-flex;align-items:center;gap:8px;font:500 11px var(--mono);letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:9px 14px}
+.top-cta:hover{background:var(--accent);color:#fff}
+.top-cta span{transition:transform .15s}
+.top-cta:hover span{transform:translateX(3px)}
+.page-label{font:500 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  border-left:1px solid var(--line);padding-left:12px;align-self:center;white-space:nowrap}
 
 /* hero */
 .hero{padding:84px 0 88px}
@@ -73,7 +77,7 @@ h1{font-weight:500;font-size:clamp(38px,6vw,62px);line-height:1.02;letter-spacin
 .sec-head h2{font:500 clamp(21px,2.6vw,26px)/1.25 var(--sans);letter-spacing:-.015em;margin:0}
 .sub{font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
 
-/* what i do */
+/* skills */
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
 @media (max-width:620px){.grid-2{grid-template-columns:1fr}}
 .cell{background:var(--paper);padding:26px 24px}
@@ -82,39 +86,19 @@ h1{font-weight:500;font-size:clamp(38px,6vw,62px);line-height:1.02;letter-spacin
 .cell p{font-size:14.5px;line-height:1.55;color:var(--muted);margin:0}
 
 /* works */
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .card{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);padding:24px;transition:border-color .15s}
 .card:hover{border-color:var(--accent)}
 .shot{margin:4px 0 2px;border:1px solid var(--line);background:var(--paper)}
 .shot a{display:block;border:0}
 .shot img{width:100%;height:auto;display:block}
 .shot figcaption{font:400 10.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-top:1px solid var(--line)}
-.card--wide{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
-.card--wide .meta{border-top:0;padding-top:0;margin-top:0}
-.wide-side{display:flex;flex-direction:column;gap:10px;align-items:flex-end;text-align:right;
-  border-left:1px solid var(--line);padding-left:24px}
-@media (max-width:760px){
-  .cards{grid-template-columns:1fr}
-  .card--wide{grid-template-columns:1fr;gap:14px}
-  .wide-side{align-items:flex-start;text-align:left;border-left:0;padding-left:0;
-    border-top:1px solid var(--line);padding-top:14px}
-}
+@media (max-width:760px){.cards{grid-template-columns:1fr}}
 .tag{font:500 10px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
 .card h3{font:500 19px/1.3 var(--sans);letter-spacing:-.01em;margin:2px 0 0}
 .card p{font-size:14.5px;line-height:1.55;color:var(--muted);margin:0}
 .card .meta{font:400 11.5px var(--mono);color:var(--ink);margin-top:auto;padding-top:14px;border-top:1px solid var(--line);letter-spacing:.02em}
 .card .more{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;border:0}
-
-/* flow */
-.flow{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;align-items:stretch;margin:0 0 40px}
-.node{border:1px solid var(--line);background:var(--card);padding:18px 18px 16px}
-.node--key{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
-.node .n{font:500 10px var(--mono);letter-spacing:.16em;color:var(--muted);display:block;margin-bottom:10px}
-.node b{display:block;font:500 15.5px/1.35 var(--sans);margin-bottom:4px}
-.node span{display:block;font-size:13px;color:var(--muted);line-height:1.45}
-.link-line{position:relative}
-.link-line::before{content:"";position:absolute;left:0;right:9px;top:50%;height:1px;background:var(--line)}
-.link-line::after{content:"";position:absolute;right:0;top:50%;width:7px;height:7px;border-top:1px solid var(--muted);border-right:1px solid var(--muted);transform:translateY(-50%) rotate(45deg)}
 
 /* steps */
 .steps{margin:0;padding:0;list-style:none}
@@ -123,19 +107,8 @@ h1{font-weight:500;font-size:clamp(38px,6vw,62px);line-height:1.02;letter-spacin
 .step .n{font:500 11px var(--mono);letter-spacing:.14em;color:var(--accent);padding-top:5px}
 .step h3{font:500 17px/1.4 var(--sans);margin:0 0 4px}
 .step p{font-size:15px;color:var(--muted);margin:0;max-width:56ch}
-.note{margin-top:26px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:20px 24px;font-size:16px;line-height:1.55}
-.note b{font-weight:500}
 
-/* prices */
-.price-row{display:grid;grid-template-columns:1fr auto;gap:4px 28px;padding:20px 0;border-top:1px solid var(--line);align-items:baseline}
-.price-row:last-of-type{border-bottom:1px solid var(--line)}
-.price-row .t{font:500 17px/1.35 var(--sans)}
-.price-row .d{font-size:14px;color:var(--muted);grid-column:1}
-.price-row .v{font:500 15px var(--mono);grid-column:2;grid-row:1/3;white-space:nowrap}
-.price-row .v small{display:block;font:400 11px var(--mono);color:var(--muted);text-align:right;letter-spacing:.04em;margin-top:4px}
-.fine{font-size:14px;color:var(--muted);margin:18px 0 0;max-width:60ch}
-
-/* stack + contacts */
+/* two-col, links, bounds */
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .mono-line{font:400 12.5px/1.9 var(--mono);color:var(--muted);letter-spacing:.01em;word-break:break-word}
 .links{list-style:none;margin:0;padding:0}
@@ -146,6 +119,7 @@ h1{font-weight:500;font-size:clamp(38px,6vw,62px);line-height:1.02;letter-spacin
 .bounds{list-style:none;margin:0;padding:0;font-size:15px;color:var(--muted)}
 .bounds li{padding:12px 0;border-top:1px solid var(--line)}
 .bounds li:last-child{border-bottom:1px solid var(--line)}
+.bounds li b{font-weight:500;color:var(--ink)}
 
 footer{border-top:1px solid var(--line);padding:28px 0 44px}
 .foot{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:baseline;
@@ -158,21 +132,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px}
   .hero-grid{grid-template-columns:1fr;gap:36px}
   .portrait{max-width:340px}
   .two-col{grid-template-columns:1fr;gap:36px}
-  .flow{grid-template-columns:1fr;gap:0}
-  .link-line{height:34px}
-  .link-line::before{left:50%;right:auto;top:4px;bottom:10px;width:1px;height:auto}
-  .link-line::after{left:50%;right:auto;top:auto;bottom:0;transform:translateX(-50%) rotate(135deg)}
   .step{grid-template-columns:40px 1fr;gap:14px}
 }
-@media (max-width:700px){
+@media (max-width:760px){
   .nav{display:none}
-  .top-cta{display:inline-flex}
+  .page-label{display:none}
 }
 @media (max-width:520px){
   body{font-size:16px}
   .sec{padding:48px 0}
   .links li{grid-template-columns:92px 1fr}
-  .price-row .v{font-size:14px}
 }
 </style>
 </head>
@@ -181,14 +150,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">Black<b>—</b>Tech</a>
-    <a class="top-cta" href="https://t.me/wrappedinvines">Telegram</a>
+    <span class="page-label">CV</span>
     <nav class="nav">
-      <a href="#doing">Что делаю</a>
       <a href="#works">Работы</a>
-      <a href="#how">Как работаю</a>
-      <a href="#price">Цены</a>
+      <a href="#experience">Опыт</a>
+      <a href="#skills">Навыки</a>
+      <a href="#education">Образование</a>
+      <a href="#vector">Вектор</a>
       <a href="#contacts">Контакты</a>
     </nav>
+    <a class="top-cta" href="services.html">Услуги <span>→</span></a>
   </div>
 </header>
 
@@ -197,200 +168,189 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px}
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="kicker">AI Automation · Telegram · CRM</div>
+        <div class="kicker">AI-инженер · LLM-агенты · безопасность</div>
         <h1>Антон Черных</h1>
-        <p class="lead">Собираю ботов и ИИ-ассистентов: отвечают клиентам, разбирают документы, пишут заявки в CRM. Работаю сам — от архитектуры до запуска и поддержки.</p>
+        <p class="lead">Вывел в production SaaS CRM для образовательного центра — один, от схемы данных до эксплуатации. 60+ релизов, 350+ автотестов. Веду агентную платформу J.A.R.V.I.S.: 2 103 теста, память на эмбеддингах, контур защиты, который сам же атакую. Магистратура по информационной безопасности.</p>
         <div class="actions">
-          <a class="btn" href="https://t.me/wrappedinvines">Написать в Telegram</a>
+          <a class="btn" href="https://yoshkar-ola.hh.ru/resume/b7d7f7ceff114bf8230039ed1f3369624c4571">Резюме на HH</a>
           <a class="btn btn--ghost" href="https://github.com/NWing1202">GitHub</a>
         </div>
       </div>
       <figure class="portrait">
         <img src="photo.jpg" alt="Антон Черных" width="626" height="602">
-        <figcaption>Самозанятый · работаю по договору</figcaption>
+        <figcaption>Удалённо · гибрид в Йошкар-Оле</figcaption>
       </figure>
-    </div>
-  </section>
-
-  <section class="sec" id="doing">
-    <div class="wrap">
-      <div class="sec-head"><span class="sec-num">01</span><h2>Что делаю</h2></div>
-      <div class="grid-2">
-        <div class="cell">
-          <div class="n">01 / БОТЫ</div>
-          <h3>Telegram-боты</h3>
-          <p>Принимают заявки, отвечают на частые вопросы, показывают админку и делают рассылки.</p>
-        </div>
-        <div class="cell">
-          <div class="n">02 / ДОКУМЕНТЫ</div>
-          <h3>Ассистенты по документам</h3>
-          <p>Отвечают по вашим файлам и дают ссылку на источник, чтобы ответ можно было проверить.</p>
-        </div>
-        <div class="cell">
-          <div class="n">03 / АГЕНТЫ</div>
-          <h3>LLM-агенты</h3>
-          <p>Сценарии с памятью между сообщениями и проверкой ответа перед отправкой клиенту.</p>
-        </div>
-        <div class="cell">
-          <div class="n">04 / ИНТЕГРАЦИИ</div>
-          <h3>Связки с системами</h3>
-          <p>API, Google Таблицы, CRM и вебхуки: данные попадают туда, где вы их ждёте.</p>
-        </div>
-      </div>
     </div>
   </section>
 
   <section class="sec" id="works">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">02</span><h2>Работы</h2></div>
+      <div class="sec-head"><span class="sec-num">01</span><h2>Работы</h2></div>
       <div class="cards">
         <article class="card">
-          <span class="tag">Production · NDA</span>
+          <span class="tag">Соло · production · NDA</span>
           <h3>CRM «BAZA»</h3>
-          <p>SaaS для музыкальной студии: запись через Telegram, учёт финансов, права доступа. Название клиента под NDA.</p>
+          <p>SaaS для образовательного центра: запись через Telegram, учёт финансов, роли и права доступа. Всё сам — архитектура, бэкенд, интерфейс, эксплуатация. Система в ежедневной работе, название клиента под NDA.</p>
           <figure class="shot">
             <a href="https://github.com/user-attachments/assets/91543724-5644-42a9-9a01-35794263a129" target="_blank" rel="noopener" title="Открыть скриншот в полном размере"><img src="shots/crm-calendar.jpg" width="1200" height="582" loading="lazy" decoding="async" alt="Календарь CRM «BAZA»: занятия и брони по дням недели, имена учеников скрыты"></a>
             <figcaption>Демо-данные · имена скрыты</figcaption>
           </figure>
-          <div class="meta">60+ релизов · 350+ тестов</div>
+          <div class="meta">60+ релизов · 350+ тестов · RBAC, JWT, rate limiting</div>
           <a class="more" href="https://github.com/NWing1202/CRM-Baza-NDA-">Разбор под NDA</a>
         </article>
         <article class="card">
           <span class="tag">Личный проект</span>
           <h3>J.A.R.V.I.S.</h3>
-          <p>Память на эмбеддингах, навыки и плагины, оценка ответов отдельной моделью, резервный провайдер.</p>
+          <p>Агентная платформа на Python/FastAPI: 7 плагинов, память на эмбеддингах, оценка ответов отдельной моделью, резервный провайдер, контур безопасности с песочницей и capability-гейтами.</p>
           <figure class="shot">
             <a href="https://raw.githubusercontent.com/NWing1202/JARVIS-Case-Study/HEAD/assets/web-chat.png" target="_blank" rel="noopener" title="Открыть скриншот в полном размере"><img src="shots/jarvis-chat.jpg" width="1200" height="583" loading="lazy" decoding="async" alt="Веб-интерфейс J.A.R.V.I.S.: ответ ассистента, блок «Размышление и действия», панель контекста"></a>
             <figcaption>Демо-сессия · панель контекста справа</figcaption>
           </figure>
-          <div class="meta">RAG 27/30 · 2 103 теста</div>
+          <div class="meta">RAG 27/30 против 3/30 у FTS · 2 103 теста</div>
           <a class="more" href="https://github.com/NWing1202/JARVIS-Case-Study">Описание и демо</a>
-        </article>
-        <article class="card card--wide">
-          <div>
-            <span class="tag">Услуги</span>
-            <h3>Карточки на Kwork</h3>
-            <p>Бот-приёмная и ассистент по документам — с фиксированной ценой, сроком и составом работ.</p>
-          </div>
-          <div class="wide-side">
-            <div class="meta">2 500 ₽ · 5 000 ₽</div>
-            <a class="more" href="https://kwork.ru/user/black-tech">Профиль</a>
-          </div>
+          <a class="more" href="https://github.com/NWing1202/JARVIS-Case-Study/blob/main/docs/security.md">Документ по безопасности</a>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="how">
+  <section class="sec" id="experience">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">03</span><h2>Как работаю</h2></div>
-
-      <div class="sub">Путь обращения</div>
-      <div class="flow">
-        <div class="node">
-          <span class="n">01</span>
-          <b>Клиент пишет</b>
-          <span>Telegram, сайт или форма</span>
-        </div>
-        <div class="link-line" aria-hidden="true"></div>
-        <div class="node node--key">
-          <span class="n">02</span>
-          <b>Бот отвечает</b>
-          <span>Сценарий, база знаний, проверка ответа</span>
-        </div>
-        <div class="link-line" aria-hidden="true"></div>
-        <div class="node">
-          <span class="n">03</span>
-          <b>Заявка в CRM</b>
-          <span>Таблица, админка или ваша система</span>
-        </div>
-      </div>
-
+      <div class="sec-head"><span class="sec-num">02</span><h2>Опыт</h2></div>
       <ol class="steps">
         <li class="step">
           <span class="n">01</span>
           <div>
-            <h3>Разбор — 30 минут</h3>
-            <p>Смотрим, где теряется время или заявка, и что автоматизировать первым. Если бот не нужен — скажу прямо.</p>
+            <h3>База — fullstack-разработчик, production SaaS CRM</h3>
+            <p>9 месяцев. Весь цикл один: архитектура, бэкенд, интерфейс, эксплуатация. 60+ релизов, 350+ автотестов, multi-tenant, RBAC, Telegram-бронирование, финансы.</p>
           </div>
         </li>
         <li class="step">
           <span class="n">02</span>
           <div>
-            <h3>Прототип — один день</h3>
-            <p>Собираю ответы на 10 ваших вопросов и показываю, как бот ведёт себя на реальных сообщениях.</p>
+            <h3>Black-Tech — AI-автоматизации для клиентов</h3>
+            <p>1 год 3 месяца. Telegram-боты, ассистенты по документам, интеграции с CRM и платёжными сервисами, OpenAI/Anthropic API, structured output.</p>
           </div>
         </li>
         <li class="step">
           <span class="n">03</span>
           <div>
-            <h3>Запуск</h3>
-            <p>Передаю код, инструкцию и доступы. Дальше бот работает на вашей стороне или помогает с запуском.</p>
+            <h3>hanc.ai — prompt-инженер</h3>
+            <p>2 месяца. Промпты для голосовых ботов, цепочка STT → LLM → TTS, тесты ответов, интеграция в продукт.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="n">04</span>
+          <div>
+            <h3>НКО «МОНЕТА» — специалист по информационной безопасности</h3>
+            <p>Февраль — октябрь 2024, 9 месяцев. Документация, аудит ИТ-инфраструктуры, контроль требований, отчётность.</p>
           </div>
         </li>
       </ol>
+    </div>
+  </section>
 
-      <div class="note">
-        <b>Первый шаг бесплатный:</b> ответы на 10 ваших вопросов за день. Не понравится — расходимся, денег не беру.
+  <section class="sec" id="skills">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Навыки</h2></div>
+      <div class="grid-2">
+        <div class="cell">
+          <div class="n">2 103 ТЕСТА В ХАРНЕССЕ</div>
+          <h3>LLM и агенты</h3>
+          <p>Планирование, вызов инструментов, память между сессиями, structured output и JSON Schema, промпт-инжиниринг. В J.A.R.V.I.S. результат инструмента проверяется по факту: файл записан, порт открыт, запрос дошёл.</p>
+        </div>
+        <div class="cell">
+          <div class="n">27 / 30 ПРОТИВ 3 / 30 У FTS</div>
+          <h3>RAG и память</h3>
+          <p>Эмбеддинги e5-small 384d, cosine, FTS-fallback, семантический дедуп. Качество мерил на своей пробе парафраз: 27 из 30 против 3 из 30 у полнотекстового поиска.</p>
+        </div>
+        <div class="cell">
+          <div class="n">КОРПУС АТАК · 4 ВЕКТОРА</div>
+          <h3>Безопасность LLM</h3>
+          <p>Двухпроходный фильтр prompt injection, блокировка инъекций в вызов инструмента, песочница внешних команд, capability-гейты SAFE/ELEVATED, журнал аудита, маскирование секретов в логах.</p>
+        </div>
+        <div class="cell">
+          <div class="n">60+ РЕЛИЗОВ</div>
+          <h3>Backend и данные</h3>
+          <p>Python, FastAPI, asyncio, TypeScript/Node.js, REST, PostgreSQL, MongoDB, SQLite. JWT с whitelist алгоритмов, RBAC с проверкой владения, rate limiting.</p>
+        </div>
+        <div class="cell">
+          <div class="n">TELEGRAM · CRM · ПЛАТЕЖИ</div>
+          <h3>Автоматизация</h3>
+          <p>Боты, вебхуки, платежи, интеграции с CRM и Google Таблицами, n8n, Google Apps Script. Повторные доставки и идемпотентность обрабатываю в коде.</p>
+        </div>
+        <div class="cell">
+          <div class="n">CLAUDE CODE · OPENCODE</div>
+          <h3>Инструменты</h3>
+          <p>Агентные харнессы в ежедневной работе: декомпозиция задач, ревью диффов, тесты. Синтаксис и API проверяю по документации, ответственность за результат на мне.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="price">
+  <section class="sec" id="education">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">04</span><h2>Цены и сроки</h2></div>
-
-      <div class="price-row">
-        <div class="t">Бот-приёмная</div>
-        <div class="d">Заявки, ответы на частые вопросы, админка, уведомления.</div>
-        <div class="v">2 500 ₽<small>3 дня</small></div>
-      </div>
-      <div class="price-row">
-        <div class="t">Ассистент по документам</div>
-        <div class="d">Ответ по вашим файлам со ссылкой на источник, база до 300 документов.</div>
-        <div class="v">5 000 ₽<small>5 дней</small></div>
-      </div>
-      <div class="price-row">
-        <div class="t">Опции</div>
-        <div class="d">Оплата +3 000 ₽ · CRM +2 500 ₽ · админка +1 500 ₽ · виджет на сайт +3 000 ₽.</div>
-        <div class="v">по прайсу<small>к любой базе</small></div>
-      </div>
-
-      <p class="fine">Код и инструкция остаются у вас. Хостинг и сервер в стоимость не входят. Точную смету называю после разбора задачи.</p>
-    </div>
-  </section>
-
-  <section class="sec" id="stack">
-    <div class="wrap">
-      <div class="sec-head"><span class="sec-num">05</span><h2>Стек</h2></div>
+      <div class="sec-head"><span class="sec-num">04</span><h2>Образование</h2></div>
       <div class="two-col">
         <div>
-          <p style="margin:0 0 14px;font-size:16px">Работаю на Python и API OpenAI/Claude. Бот живёт в Telegram, ассистент отвечает по вашим документам, данные уходят в Google Таблицы и CRM.</p>
-          <p style="margin:0;font-size:16px">Интерфейсы собираю на React, автоматизации — на n8n и Google Apps Script.</p>
+          <p style="margin:0;font-size:16.5px;line-height:1.6;color:#2E343C">Учился смотреть на систему глазами атакующего: модель угроз, разбор атак, проверка того, что защита срабатывает на деле.</p>
         </div>
-        <div class="mono-line">
-          Python · FastAPI · TypeScript/Node.js · React · PostgreSQL/MongoDB · Google Apps Script · n8n · Claude Code · OpenCode
-        </div>
+        <ul class="bounds">
+          <li><b>Направление</b> — информационная безопасность</li>
+          <li><b>Уровень</b> — магистратура</li>
+          <li><b>Годы</b> — 2020–2025</li>
+        </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="vector">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">05</span><h2>Вектор</h2></div>
+      <ol class="steps">
+        <li class="step">
+          <span class="n">01</span>
+          <div>
+            <h3>Сейчас — словарь атак</h3>
+            <p>OWASP LLM Top 10 и Agentic Top 10. Прохожу открытые лаборатории: <a href="https://github.com/AISecurityConsortium/AIGoat">AIGoat</a> — атаки на LLM-приложения, <a href="https://github.com/ppradyoth/prompt-injection-ctf">prompt injection CTF</a> — практикум по инъекциям. Разбираю таксономию атак, чтобы говорить с ИБ на одном языке.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="n">02</span>
+          <div>
+            <h3>Дальше — модель угроз и корпус атак</h3>
+            <p>Модель угроз для личного проекта J.A.R.V.I.S. на 8 векторов и публичный корпус. Сейчас в корпусе четыре вектора: три закрыты, один открыт — отравление памяти, план исправления опубликован.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="n">03</span>
+          <div>
+            <h3>Цель — MLSecOps</h3>
+            <p>Роль на стыке ИБ и LLM-систем: тестирование агентов на атаки, гардрейлы, оценка качества и стоимости защиты. Инженерные роли по агентам и автоматизации тоже рассматриваю.</p>
+          </div>
+        </li>
+      </ol>
+      <p style="margin:22px 0 0;font-size:15px;color:var(--muted)">Корпус атак по J.A.R.V.I.S. и остаточные риски — в <a href="https://github.com/NWing1202/JARVIS-Case-Study/blob/main/docs/security.md">публичном документе по безопасности</a>.</p>
     </div>
   </section>
 
   <section class="sec" id="contacts">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">06</span><h2>Контакты и границы</h2></div>
+      <div class="sec-head"><span class="sec-num">06</span><h2>Контакты</h2></div>
       <div class="two-col">
         <ul class="links">
           <li><span class="k">Telegram</span><span class="v"><a href="https://t.me/wrappedinvines">@wrappedinvines</a> — отвечаю быстрее всего</span></li>
           <li><span class="k">GitHub</span><span class="v"><a href="https://github.com/NWing1202">NWing1202</a> — код и разборы</span></li>
-          <li><span class="k">Kwork</span><span class="v"><a href="https://kwork.ru/user/black-tech">black-tech</a> — быстрые задачи с фиксированной ценой</span></li>
           <li><span class="k">Резюме</span><span class="v"><a href="https://yoshkar-ola.hh.ru/resume/b7d7f7ceff114bf8230039ed1f3369624c4571">HH</a> — если ищете в команду</span></li>
+          <li><span class="k">Kwork</span><span class="v"><a href="https://kwork.ru/user/black-tech">black-tech</a> — быстрые задачи с фиксированной ценой</span></li>
+          <li><span class="k">Услуги</span><span class="v"><a href="services.html">Боты и ассистенты для бизнеса</a> — цены и сроки</span></li>
         </ul>
-        <ul class="bounds">
-          <li>Не беру обход капчи, фермы аккаунтов и накрутку.</li>
-          <li>Не обещаю «x10 заявок»: отвечаю за то, что бот делает.</li>
-          <li>Цену и срок называю до старта, без «уточним по ходу».</li>
-          <li>Хостинг и сторонние подписки оплачиваются отдельно.</li>
-        </ul>
+        <div>
+          <div class="sub">Стек</div>
+          <p class="mono-line">Python · FastAPI · asyncio · TypeScript/Node.js · React · PostgreSQL · MongoDB · SQLite · OpenAI/Anthropic API · n8n · Google Apps Script · Claude Code · OpenCode</p>
+          <div class="sub" style="margin-top:24px">Безопасность</div>
+          <p class="mono-line">Аудит ИТ-инфраструктуры · контроль требований · документация и отчётность · модель угроз · prompt injection defense · песочница и capability-гейты · журнал аудита · маскирование секретов · RBAC · JWT · rate limiting · санитизация NoSQL-инъекций</p>
+        </div>
       </div>
     </div>
   </section>
@@ -399,8 +359,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px}
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 Black-Tech</span>
-    <span>Самозанятый · договор · чек</span>
+    <span>© 2026 Black—Tech</span>
+    <span><a href="services.html">Услуги и цены</a></span>
     <span><a href="https://t.me/wrappedinvines">Telegram</a></span>
   </div>
 </footer>

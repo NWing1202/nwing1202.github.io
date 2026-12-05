@@ -3,16 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Telegram-боты для студий и образовательных центров · Black—Tech</title>
-<meta name="description" content="Telegram-боты: запись и брони, заявки, напоминания, ответы по документам, связки с CRM. Цена и срок до старта, код остаётся у вас.">
-<meta property="og:title" content="Telegram-боты для студий и образовательных центров · Black—Tech">
+<title>Боты и ассистенты для студий и учебных центров · Black—Tech</title>
+<meta name="description" content="Боты и ассистенты: запись и брони, заявки, напоминания, ответы по документам, связки с CRM. Цена и срок до старта, код остаётся у вас.">
+<meta property="og:title" content="Боты и ассистенты для студий и учебных центров · Black—Tech">
 <meta property="og:description" content="Запись и брони, заявки, напоминания, ассистент по документам. Цена и срок до старта, код и инструкция остаются у вас.">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314171B'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' fill='%23F4F3EF' text-anchor='middle'%3EBT%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#F4F3EF">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
   --paper:#F4F3EF;
@@ -36,6 +34,7 @@ a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(168,65,2
 a:hover{border-bottom-color:var(--accent)}
 img{max-width:100%;display:block}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section[id]{scroll-margin-top:74px}
 
 /* top bar */
 .top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;
@@ -58,7 +57,6 @@ img{max-width:100%;display:block}
 .hero{padding:84px 0 88px}
 .hero .sub{margin:56px 0 14px}
 .hero .flow{margin:0}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,.72fr);gap:64px;align-items:end}
 .kicker{font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
 h1{font-weight:500;font-size:clamp(38px,6vw,62px);line-height:1.02;letter-spacing:-.03em;margin:0 0 24px}
 .lead{font-size:clamp(17px,2vw,20px);line-height:1.62;color:#2E343C;max-width:34em;margin:0 0 32px}
@@ -68,9 +66,6 @@ h1{font-weight:500;font-size:clamp(38px,6vw,62px);line-height:1.02;letter-spacin
 .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn--ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn--ghost:hover{background:transparent;color:var(--accent);border-color:var(--accent)}
-.portrait{margin:0;background:var(--card);border:1px solid var(--line);padding:9px}
-.portrait img{width:100%;height:auto;filter:grayscale(.12) contrast(1.03)}
-.portrait figcaption{font:400 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 2px 0}
 
 /* sections */
 .sec{padding:64px 0;border-top:1px solid var(--line)}
@@ -108,16 +103,16 @@ h1{font-weight:500;font-size:clamp(38px,6vw,62px);line-height:1.02;letter-spacin
 
 /* proof */
 .proof{margin-top:44px}
+.proof-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;align-items:start}
 .proof .sub{margin-bottom:12px}
 .proof p{font-size:16px;line-height:1.6;margin:0 0 12px;max-width:62ch}
-.proof p.muted{color:var(--muted)}
-.proof-list{list-style:none;margin:20px 0 0;padding:0;font-size:14.5px;color:var(--muted);
-  display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
-.proof-list li{padding:10px 0;border-top:1px solid var(--line)}
-.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.06fr);gap:16px;align-items:start;margin-top:30px}
+.proof-list{list-style:none;margin:0;padding:0;font-size:14.5px;color:var(--muted)}
+.proof-list li{padding:12px 0;border-top:1px solid var(--line)}
+.proof-list li:last-child{border-bottom:1px solid var(--line)}
+.proof .after{font-size:13px;color:var(--muted);margin:10px 0 0}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.06fr);gap:16px;align-items:start;margin-top:34px}
 @media (max-width:760px){
-  .proof-list{grid-template-columns:1fr;gap:0}
-  .proof-list li:last-child{border-bottom:1px solid var(--line)}
+  .proof-intro{grid-template-columns:1fr;gap:20px}
   .shots{grid-template-columns:1fr;gap:16px;margin-top:24px}
 }
 
@@ -180,8 +175,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px}
 
 @media (max-width:860px){
   .hero{padding:56px 0 60px}
-  .hero-grid{grid-template-columns:1fr;gap:36px}
-  .portrait{max-width:340px}
   .two-col{grid-template-columns:1fr;gap:36px}
   .flow{grid-template-columns:1fr;gap:0}
   .link-line{height:34px}
@@ -199,6 +192,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px}
   .links li{grid-template-columns:92px 1fr}
   .price-row .v{font-size:14px}
 }
+/* interaction craft */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.cell{transition:background .15s}
+.cell:hover{background:var(--card)}
+.cell:hover .n{color:var(--accent)}
+.field input:focus,.field textarea:focus{box-shadow:0 0 0 3px rgba(168,65,28,.14)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -223,8 +223,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px}
 
   <section class="hero">
     <div class="wrap">
-      <div class="kicker">Боты · ассистенты · интеграции</div>
-      <h1>Антон Черных</h1>
+      <div class="kicker">Антон Черных · боты, ассистенты, интеграции</div>
+      <h1>Боты и ассистенты для студий и учебных центров</h1>
       <p class="lead">Клиент пишет в 22:40 — ответ приходит утром. Бот отвечает сразу, по вашим документам, и складывает заявку в CRM. Делаю для студий, учебных центров и небольших сервисов: от 3 дней, цена до старта.</p>
       <div class="actions">
         <a class="btn" href="https://t.me/wrappedinvines">Написать в Telegram</a>
@@ -281,25 +281,29 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px}
       </div>
 
       <div class="proof">
-        <div class="sub">Пример · бот для записи</div>
-        <p>Скрин из рабочего бота для студии: клиент сам выбирает время, администратор не участвует.</p>
-        <p class="muted">Имена в переписке скрыты.</p>
-        <ul class="proof-list">
-          <li>Бронь и отмена — кнопками, без переписки</li>
-          <li>Напоминание за 24 часа</li>
-          <li>Повторная запись — через 30 минут</li>
-          <li>Те же брони видны в календаре CRM</li>
-        </ul>
+        <div class="proof-intro">
+          <div>
+            <div class="sub">Пример · бот для записи</div>
+            <p>Скрин из рабочего бота для студии: клиент сам выбирает время, администратор не участвует.</p>
+          </div>
+          <ul class="proof-list">
+            <li>Бронь и отмена — кнопками, без переписки</li>
+            <li>Напоминание за 24 часа</li>
+            <li>Повторная запись — через 30 минут</li>
+            <li>Те же брони видны в календаре CRM</li>
+          </ul>
+        </div>
         <div class="shots">
           <figure class="shot">
-            <img src="shots/baza-bot.jpg" width="967" height="970" loading="lazy" alt="Переписка с ботом: бронирование репетиционной, подтверждение, отмена и напоминание о повторной записи">
+            <img src="shots/baza-bot.jpg" width="967" height="962" loading="lazy" alt="Переписка с ботом: бронирование репетиционной, подтверждение, отмена и напоминание о повторной записи">
             <figcaption>Telegram · бронь, отмена, напоминание</figcaption>
           </figure>
           <figure class="shot">
-            <img src="shots/crm-calendar.jpg" width="1200" height="581" loading="lazy" alt="Календарь броней в CRM: занятия и репетиционные по дням недели">
+            <img src="shots/crm-calendar.jpg" width="1200" height="582" loading="lazy" alt="Календарь броней в CRM: занятия и репетиционные по дням недели">
             <figcaption>CRM · те же брони в календаре</figcaption>
           </figure>
         </div>
+        <p class="after">Имена в переписке и календаре скрыты.</p>
       </div>
     </div>
   </section>
@@ -340,9 +344,24 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px}
     </div>
   </section>
 
+  <section class="sec" id="stack">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Стек</h2></div>
+      <div class="two-col">
+        <div>
+          <p style="margin:0 0 14px;font-size:16px">Работаю на Python и API OpenAI/Claude. Бот живёт в Telegram, ассистент отвечает по вашим документам, данные уходят в Google Таблицы и CRM.</p>
+          <p style="margin:0;font-size:16px">Интерфейсы собираю на React, автоматизации — на n8n и Google Apps Script.</p>
+        </div>
+        <div class="mono-line">
+          Python · FastAPI · TypeScript/Node.js · React · PostgreSQL/MongoDB · Google Apps Script · n8n · Claude Code · OpenCode
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="price">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">03</span><h2>Цены и сроки</h2></div>
+      <div class="sec-head"><span class="sec-num">04</span><h2>Цены и сроки</h2></div>
 
       <div class="price-row">
         <div class="t">Бот-приёмная</div>
@@ -371,7 +390,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px}
 
   <section class="sec" id="reviews">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">04</span><h2>Отзывы</h2></div>
+      <div class="sec-head"><span class="sec-num">05</span><h2>Отзывы</h2></div>
 
       <div class="reviews">
         <div class="review">
@@ -407,23 +426,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px}
         <div class="actions">
           <button class="btn" type="submit">Отправить</button>
         </div>
-        <p class="form-hint" id="review-hint">Отправка откроет Telegram: текст скопируется — останется вставить его в чат.</p>
+        <p class="form-hint" id="review-hint" role="status" aria-live="polite">Отправка откроет Telegram: текст скопируется — останется вставить его в чат.</p>
       </form>
-    </div>
-  </section>
-
-  <section class="sec" id="stack">
-    <div class="wrap">
-      <div class="sec-head"><span class="sec-num">05</span><h2>Стек</h2></div>
-      <div class="two-col">
-        <div>
-          <p style="margin:0 0 14px;font-size:16px">Работаю на Python и API OpenAI/Claude. Бот живёт в Telegram, ассистент отвечает по вашим документам, данные уходят в Google Таблицы и CRM.</p>
-          <p style="margin:0;font-size:16px">Интерфейсы собираю на React, автоматизации — на n8n и Google Apps Script.</p>
-        </div>
-        <div class="mono-line">
-          Python · FastAPI · TypeScript/Node.js · React · PostgreSQL/MongoDB · Google Apps Script · n8n · Claude Code · OpenCode
-        </div>
-      </div>
     </div>
   </section>
 
@@ -452,7 +456,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px}
         </ul>
         <ul class="bounds">
           <li>Не беру обход капчи, накрутку и фермы аккаунтов.</li>
-          <li>Гарантирую сроки и правки по ТЗ. Рост продаж не гарантирую.</li>
+          <li>Отвечаю за сроки и правки по ТЗ. Рост продаж не обещаю.</li>
           <li>Цену и срок называю до старта.</li>
           <li>Хостинг и подписки оплачиваются отдельно.</li>
         </ul>
@@ -487,11 +491,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px}
       return;
     }
     var msg = 'Отзыв' + (name ? ' — ' + name : '') + (task ? ' (' + task + ')' : '') + ':\n' + text;
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(msg).catch(function(){});
-    }
     window.open('https://t.me/wrappedinvines?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    hint.textContent = 'Открыл Telegram — текст скопирован, вставьте его в чат.';
+    hint.textContent = 'Открыл Telegram — вставьте текст в чат.';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msg).then(function(){
+        hint.textContent = 'Открыл Telegram — текст скопирован, вставьте его в чат.';
+      }).catch(function(){});
+    }
   });
 })();
 </script>
